@@ -1,0 +1,233 @@
+/* ==================== FOOTER ==================== */
+.footer {
+    background-color: #f8f9fa;
+    padding: 60px 0 30px;
+    margin-top: 80px;
+}
+
+.footer-container {
+    max-width: var(--container-width, 1400px);
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 40px;
+}
+
+/* Левая колонка - Логотип и ИП */
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-logo {
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.footer-logo-svg {
+    width: 100px;
+    height: 40px;
+}
+
+.footer-ip-info {
+    color: var(--text-color, #1E1E1E);
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.footer-ip-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.footer-ip-inn {
+    font-weight: 400;
+    color: var(--text-gray, #6B7280);
+}
+
+/* Средняя колонка - Адрес и график работы */
+.footer-center {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.footer-address,
+.footer-schedule {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-gray, #6B7280);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.footer-address-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color, #1E1E1E);
+    line-height: 1.4;
+}
+
+.footer-schedule-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color, #1E1E1E);
+}
+
+/* Правая колонка - Контакты и соцсети */
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-phone {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-color, #1E1E1E);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+}
+
+.footer-phone:hover {
+    color: #4A7FD0;
+}
+
+.footer-social {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-social-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-social-icon {
+    width: 48px;
+    height: 48px;
+    background: #4A7FD0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s;
+    text-decoration: none;
+}
+
+.footer-social-icon:hover {
+    opacity: 0.85;
+}
+
+.footer-social-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+}
+
+/* Нижняя часть футера */
+.footer-bottom {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-copyright {
+    font-size: 14px;
+    color: var(--text-gray, #6B7280);
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+}
+
+.footer-link {
+    font-size: 14px;
+    color: var(--text-gray, #6B7280);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-link:hover {
+    color: var(--text-color, #1E1E1E);
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .footer-content {
+        gap: 60px;
+    }
+    
+    .footer-container {
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer {
+        padding: 40px 0 20px;
+        margin-top: 60px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    
+    .footer-left,
+    .footer-center,
+    .footer-right {
+        align-items: center;
+    }
+    
+    .footer-social-icons {
+        justify-content: center;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-phone {
+        font-size: 20px;
+    }
+    
+    .footer-address-text,
+    .footer-schedule-text {
+        font-size: 14px;
+    }
+}

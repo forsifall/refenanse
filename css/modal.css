@@ -1,0 +1,727 @@
+/* Модальное окно с многошаговой формой */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modal-overlay.active .modal-container {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-header {
+    position: relative;
+    padding: 0;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+.modal-close svg {
+    width: 20px;
+    height: 20px;
+    color: #666;
+}
+
+/* Прогресс-бар */
+.progress-container {
+    padding: 20px 30px 0;
+    background: #f8f9fa;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4285f4 0%, #34a853 100%);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 16.66%; /* 1/6 для первого шага */
+}
+
+.progress-text {
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Основное содержимое модального окна */
+.modal-content {
+    display: flex;
+    min-height: 500px;
+}
+
+/* Левая секция с консультантом */
+.consultant-section {
+    width: 300px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-right: 1px solid #e9ecef;
+}
+
+.consultant-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.consultant-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+}
+
+.consultant-role {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.consultant-message {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #555;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Правая секция с формой */
+.form-section {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.step-content {
+    display: none;
+    flex: 1;
+    animation: fadeIn 0.3s ease;
+}
+
+.step-content.active {
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.step-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.step-subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Опции формы */
+.form-options {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-option {
+    position: relative;
+}
+
+.form-option input[type="radio"],
+.form-option input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.form-option-label {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.form-option-label:hover {
+    border-color: #4285f4;
+    background: #f0f7ff;
+}
+
+.form-option input:checked + .form-option-label {
+    border-color: #4285f4;
+    background: #f0f7ff;
+    color: #1a1a1a;
+}
+
+.form-option-radio,
+.form-option-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    margin-right: 15px;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.form-option-checkbox {
+    border-radius: 4px;
+}
+
+.form-option input:checked + .form-option-label .form-option-radio {
+    border-color: #4285f4;
+}
+
+.form-option input:checked + .form-option-label .form-option-radio::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: #4285f4;
+    border-radius: 50%;
+}
+
+.form-option input:checked + .form-option-label .form-option-checkbox {
+    border-color: #4285f4;
+    background: #4285f4;
+}
+
+.form-option input:checked + .form-option-label .form-option-checkbox::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Кнопки навигации */
+.modal-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
+}
+
+.nav-button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.nav-button.prev-button {
+    background: #f8f9fa;
+    color: #666;
+    border: 1px solid #e9ecef;
+}
+
+.nav-button.prev-button:hover:not(:disabled) {
+    background: #e9ecef;
+}
+
+.nav-button.next-button {
+    background: #4285f4;
+    color: white;
+}
+
+.nav-button.next-button:hover:not(:disabled) {
+    background: #3367d6;
+    transform: translateY(-1px);
+}
+
+.nav-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Поля ввода для последних шагов */
+.form-input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #4285f4;
+    box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.1);
+}
+
+/* Стили для чекбокса в обычной форме модального окна (без градиента) */
+.step-content .form-checkbox-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.step-content .form-checkbox {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.step-content .form-checkbox input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.step-content .form-checkbox-custom {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-content .form-checkbox input[type="checkbox"]:checked + .form-checkbox-custom {
+    background: #4285f4;
+    border-color: #4285f4;
+}
+
+.step-content .form-checkbox-custom::after {
+    content: '✓';
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.step-content .form-checkbox input[type="checkbox"]:checked + .form-checkbox-custom::after {
+    opacity: 1;
+}
+
+.step-content .form-checkbox-label {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #666;
+    cursor: pointer;
+}
+
+.step-content .form-checkbox-label a {
+    color: #4285f4;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.step-content .form-checkbox-label a:hover {
+    color: #3367d6;
+    text-decoration: underline;
+}
+
+/* Стили для intl-tel-input в модальном окне */
+.step-content .iti {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.step-content .iti__input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e9ecef !important;
+    border-radius: 8px !important;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    background: white !important;
+}
+
+.step-content .iti__input:focus {
+    outline: none !important;
+    border-color: #4285f4 !important;
+    box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.1) !important;
+}
+
+.step-content .iti__selected-flag {
+    border: none !important;
+    background: transparent !important;
+}
+
+/* Стили для финальной формы */
+.step-content .consultation-form {
+    background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+    border-radius: 24px;
+    padding: 48px 40px;
+    color: white;
+    text-align: center;
+}
+
+.step-content .consultation-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.step-content .consultation-subtitle {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 32px;
+    line-height: 1.5;
+}
+
+.consultation-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.step-content .consultation-form .form-input {
+    padding: 16px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #1a1a1a;
+    transition: background 0.3s ease;
+    margin-bottom: 0;
+}
+
+.step-content .consultation-form .form-input:focus {
+    outline: none;
+    background: white;
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.step-content .consultation-form .form-input::placeholder {
+    color: #999;
+}
+
+.step-content .consultation-form .form-checkbox-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 32px;
+    text-align: left;
+}
+
+.form-checkbox-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.form-checkbox {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.form-checkbox input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.form-checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    background: white;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.form-checkbox input:checked + .form-checkbox-custom {
+    border-color: #4285f4;
+    background: #4285f4;
+}
+
+.form-checkbox input:checked + .form-checkbox-custom::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Специальные стили для чекбокса в consultation-form */
+.step-content .consultation-form .form-checkbox-custom {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-content .consultation-form .form-checkbox input[type="checkbox"]:checked + .form-checkbox-custom {
+    background: white;
+    border-color: white;
+}
+
+.step-content .consultation-form .form-checkbox-custom::after {
+    content: '✓';
+    color: #4285f4;
+    font-size: 12px;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.step-content .consultation-form .form-checkbox input[type="checkbox"]:checked + .form-checkbox-custom::after {
+    opacity: 1;
+}
+
+.form-checkbox-label {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #666;
+    cursor: pointer;
+}
+
+.form-checkbox-label a {
+    color: #4285f4;
+    text-decoration: none;
+}
+
+.form-checkbox-label a:hover {
+    text-decoration: underline;
+}
+
+.step-content .consultation-form .form-checkbox-label {
+    font-size: 14px;
+    line-height: 1.4;
+    color: white;
+    cursor: pointer;
+}
+
+.step-content .consultation-form .form-checkbox-label a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.step-content .consultation-form .form-checkbox-label a:hover {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.step-content .consultation-form .consultation-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.step-content .consultation-form .consultation-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .modal-container {
+        width: 95%;
+        max-height: 95vh;
+    }
+    
+    .modal-content {
+        flex-direction: column;
+        min-height: auto;
+    }
+    
+    .consultant-section {
+        width: 100%;
+        padding: 20px;
+        flex-direction: row;
+        text-align: left;
+        gap: 15px;
+    }
+    
+    .consultant-avatar {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 0;
+    }
+    
+    .consultant-info {
+        flex: 1;
+    }
+    
+    .consultant-message {
+        margin-top: 10px;
+    }
+    
+    .form-section {
+        padding: 20px;
+    }
+    
+    .step-title {
+        font-size: 20px;
+    }
+    
+    .progress-container {
+        padding: 15px 20px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .consultant-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .consultant-avatar {
+        margin-bottom: 10px;
+    }
+    
+    .form-option-label {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+    
+    .step-title {
+        font-size: 18px;
+    }
+    
+    .nav-button {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}

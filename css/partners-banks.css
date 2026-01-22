@@ -1,0 +1,347 @@
+/* Секция партнерских банков */
+.partners-banks {
+    padding: 80px 0;
+    background: #ffffff;
+    position: relative;
+}
+
+.partners-banks-container {
+    max-width: 90%;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.partners-banks-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(74, 144, 226, 0.1);
+    border-radius: 50px;
+    padding: 8px 16px;
+    margin-bottom: 24px;
+}
+
+.partners-banks-badge-dot {
+    width: 8px;
+    height: 8px;
+    background: #4A90E2;
+    border-radius: 50%;
+}
+
+.partners-banks-badge-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4A90E2;
+}
+
+.partners-banks-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 1.1;
+    color: #1a1a1a;
+    margin: 0 0 60px 0;
+    max-width: 800px;
+}
+
+/* Слайдер */
+.partners-slider {
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    max-width: 80%;
+}
+
+.partners-slider .swiper {
+    overflow: visible;
+    padding: 20px 0;
+}
+
+.partners-slider .swiper-wrapper {
+    align-items: center;
+}
+
+.partners-slider .swiper-slide {
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Карточки банков */
+.bank-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.bank-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.bank-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(74, 144, 226, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.bank-card:hover::before {
+    left: 100%;
+}
+
+.bank-logo {
+    max-width: 180px;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(0);
+    transition: filter 0.3s ease;
+}
+
+/* Sberbank стиль */
+.bank-card.sberbank {
+    background: linear-gradient(135deg, #21a038 0%, #1e8e32 100%);
+    color: white;
+    border: none;
+}
+
+.bank-card.sberbank .bank-logo {
+    filter: brightness(0) invert(1);
+}
+
+.bank-card.sberbank:hover .bank-logo {
+    filter: brightness(0) invert(1);
+}
+
+/* VTB стиль */
+.bank-card.vtb {
+    background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+    color: white;
+    border: none;
+}
+
+.bank-card.vtb .bank-logo {
+    filter: brightness(0) invert(1);
+}
+
+.bank-card.vtb:hover .bank-logo {
+    filter: brightness(0) invert(1);
+}
+
+/* Альфа-Банк стиль */
+.bank-card.alfabank {
+    background: linear-gradient(135deg, #EF3340 0%, #D12A36 100%);
+    color: white;
+    border: none;
+}
+
+.bank-card.alfabank .bank-logo {
+    filter: brightness(0) invert(1);
+}
+
+.bank-card.alfabank:hover .bank-logo {
+    filter: brightness(0) invert(1);
+}
+
+/* Газпромбанк стиль */
+.bank-card.gazprombank {
+    background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
+    color: white;
+    border: none;
+}
+
+.bank-card.gazprombank .bank-logo {
+    filter: brightness(0) invert(1);
+}
+
+.bank-card.gazprombank:hover .bank-logo {
+    filter: brightness(0) invert(1);
+}
+
+/* Россельхозбанк стиль */
+.bank-card.rshb {
+    background: linear-gradient(135deg, #00804B 0%, #006B3F 100%);
+    color: white;
+    border: none;
+}
+
+.bank-card.rshb .bank-logo {
+    filter: brightness(0) invert(1);
+}
+
+.bank-card.rshb:hover .bank-logo {
+    filter: brightness(0) invert(1);
+}
+
+/* Навигация слайдера */
+.partners-slider-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+    max-width: 100%;
+    padding: 0 20px;
+}
+
+.partners-slider-button {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: #eaf6ff;
+    border: 1px solid #eaf6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #495057;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.partners-slider-button:hover {
+    background: #4A90E2;
+    border-color: #4A90E2;
+    color: white;
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+    transform: translateY(-2px);
+}
+
+.partners-slider-button.swiper-button-disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.partners-slider-button.swiper-button-disabled:hover {
+    background: #f8f9fa;
+    border-color: #e9ecef;
+    color: #495057;
+    transform: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.partners-slider-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Пагинация */
+.partners-slider-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.partners-slider-pagination .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: #e5e5e5;
+    border-radius: 50%;
+    opacity: 1;
+    transition: all 0.3s ease;
+}
+
+.partners-slider-pagination .swiper-pagination-bullet-active {
+    background: #4A90E2;
+    transform: scale(1.2);
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .partners-banks {
+        padding: 60px 0;
+    }
+    
+    .partners-banks-title {
+        font-size: 40px;
+        margin-bottom: 40px;
+    }
+    
+    .bank-card {
+        padding: 30px 20px;
+        height: 160px;
+    }
+    
+    .bank-logo {
+        max-width: 140px;
+        max-height: 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .partners-banks {
+        padding: 40px 0;
+    }
+    
+    .partners-banks-container {
+        padding: 0 16px;
+    }
+    
+    .partners-banks-title {
+        font-size: 32px;
+        margin-bottom: 30px;
+    }
+    
+    .bank-card {
+        padding: 20px 15px;
+        height: 120px;
+    }
+    
+    .bank-logo {
+        max-width: 120px;
+        max-height: 50px;
+    }
+    
+    .partners-slider-navigation {
+        margin-top: 30px;
+        gap: 15px;
+    }
+    
+    .partners-slider-button {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .partners-slider-button svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .partners-banks-title {
+        font-size: 28px;
+    }
+    
+    .bank-card {
+        height: 100px;
+        padding: 15px 10px;
+    }
+    
+    .bank-logo {
+        max-width: 100px;
+        max-height: 40px;
+    }
+}
