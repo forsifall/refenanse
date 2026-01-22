@@ -1,0 +1,148 @@
+/* Анимации для секции "3 простых шага" */
+
+/* Начальное состояние - карточки скрыты и сдвинуты вверх */
+.step-card {
+    opacity: 0;
+    transform: translateY(-50px);
+    transition: all 0.6s ease;
+}
+
+/* Состояние появления */
+.step-card.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Задержки для последовательного появления */
+.step-card:nth-child(1).animate-in {
+    transition-delay: 0.1s;
+}
+
+.step-card:nth-child(2).animate-in {
+    transition-delay: 0.3s;
+}
+
+.step-card:nth-child(3).animate-in {
+    transition-delay: 0.5s;
+}
+
+.step-card:nth-child(4).animate-in {
+    transition-delay: 0.7s;
+}
+
+/* Дополнительные эффекты при появлении */
+.step-card.animate-in {
+    animation: slideInFromTop 0.6s ease forwards;
+}
+
+@keyframes slideInFromTop {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    50% {
+        transform: translateY(-10px) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Анимация для заголовка и бейджа */
+.steps-badge,
+.steps-main-title {
+    opacity: 0;
+    transform: translateY(-30px);
+    transition: all 0.8s ease;
+}
+
+.steps-badge.animate-in,
+.steps-main-title.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.steps-badge.animate-in {
+    transition-delay: 0s;
+}
+
+.steps-main-title.animate-in {
+    transition-delay: 0.2s;
+}
+
+/* Плавное появление всей секции */
+.refinancing-steps {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.refinancing-steps.section-visible {
+    opacity: 1;
+}
+
+/* Дополнительные эффекты при наведении после анимации */
+.step-card.animate-in:hover {
+    transform: translateY(-8px) scale(1.02);
+    transition: all 0.3s ease;
+}
+
+/* Специальные эффекты для синей карточки */
+.step-card-blue.animate-in {
+    animation: slideInFromTopBlue 0.6s ease forwards;
+}
+
+@keyframes slideInFromTopBlue {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+    }
+    50% {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 8px 32px rgba(37, 99, 235, 0.4);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+    }
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .step-card {
+        transform: translateY(-30px);
+    }
+    
+    @keyframes slideInFromTop {
+        0% {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.95);
+        }
+        50% {
+            transform: translateY(-5px) scale(1.01);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    @keyframes slideInFromTopBlue {
+        0% {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.95);
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+        }
+        50% {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 6px 24px rgba(37, 99, 235, 0.4);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+        }
+    }
+}
