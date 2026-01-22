@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="./css/modal.css">
     <link rel="stylesheet" href="./css/animations.css">
     <link rel="stylesheet" href="./css/bitrix-form.css">
+    <link rel="stylesheet" href="./css/cookie-banner.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.15.0/build/css/intlTelInput.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -124,26 +125,54 @@
             </div>
         </section>
 
-        <script data-b24-form="inline/411/vgdf4l" data-skip-moving="true">(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://cdn-ru.bitrix24.ru/b10018775/crm/form/loader_411.js');</script>
+      
         
         <script>
         // Добавляем placeholder'ы после загрузки формы Битрикс24
         document.addEventListener('DOMContentLoaded', function() {
             function addPlaceholders() {
-                const nameInput = document.querySelector('.b24-form-control[name="name"]');
-                const phoneInput = document.querySelector('.b24-form-control[name="phone"]');
-                
-                if (nameInput && !nameInput.placeholder) {
-                    nameInput.placeholder = 'Имя';
-                }
-                if (phoneInput && !phoneInput.placeholder) {
-                    phoneInput.placeholder = 'Телефон';
-                }
+                // Находим все поля формы Битрикс24
+                const formControls = document.querySelectorAll('.b24-form-control');
+
+                formControls.forEach(function(input) {
+                    // Пропускаем если placeholder уже есть
+                    if (input.placeholder) return;
+
+                    // Определяем placeholder на основе атрибута name или типа поля
+                    const fieldName = input.name || input.getAttribute('name') || '';
+                    const fieldType = input.type || '';
+
+                    let placeholder = '';
+
+                    // Назначаем placeholder'ы на основе имени поля
+                    if (fieldName.toLowerCase().includes('name') || fieldName.toLowerCase().includes('имя')) {
+                        placeholder = 'Имя';
+                    } else if (fieldName.toLowerCase().includes('phone') || fieldName.toLowerCase().includes('телефон') || fieldName.toLowerCase().includes('phone')) {
+                        placeholder = 'Телефон';
+                    } else if (fieldName.toLowerCase().includes('email') || fieldName.toLowerCase().includes('почта') || fieldType === 'email') {
+                        placeholder = 'Email';
+                    } else if (fieldName.toLowerCase().includes('message') || fieldName.toLowerCase().includes('comment') ||
+                               fieldName.toLowerCase().includes('сообщение') || fieldName.toLowerCase().includes('комментарий')) {
+                        placeholder = 'Сообщение';
+                    } else if (fieldName.toLowerCase().includes('company') || fieldName.toLowerCase().includes('компания')) {
+                        placeholder = 'Компания';
+                    } else if (fieldName.toLowerCase().includes('city') || fieldName.toLowerCase().includes('город')) {
+                        placeholder = 'Город';
+                    } else if (fieldType === 'text' || fieldType === '') {
+                        // Для текстовых полей без определенного имени используем общий placeholder
+                        placeholder = 'Введите текст';
+                    }
+
+                    // Устанавливаем placeholder если он определен
+                    if (placeholder) {
+                        input.placeholder = placeholder;
+                    }
+                });
             }
-            
+
             // Пробуем сразу
             addPlaceholders();
-            
+
             // И через небольшую задержку на случай если форма еще не загрузилась
             setTimeout(addPlaceholders, 1000);
             setTimeout(addPlaceholders, 2000);
@@ -284,22 +313,7 @@
                             Оставьте заявку, и мы оперативно свяжемся с вами для консультации и подбора решения.
                         </p>
                         
-                        <div class="consultation-form-fields">
-                            <input type="text" class="form-input" placeholder="Ваше имя" required>
-                            <input type="tel" id="phone" class="form-input" required>
-                        </div>
-                        
-                        <div class="form-checkbox-wrapper">
-                            <div class="form-checkbox">
-                                <input type="checkbox" id="privacy-agreement" required>
-                                <div class="form-checkbox-custom"></div>
-                            </div>
-                            <label for="privacy-agreement" class="form-checkbox-label">
-                                Я согласен(на) с <a href="#" target="_blank">политикой конфиденциальности</a>
-                            </label>
-                        </div>
-                        
-                        <button type="submit" class="consultation-btn">Получить консультацию</button>
+                        <script data-b24-form="inline/411/vgdf4l" data-skip-moving="true">(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://cdn-ru.bitrix24.ru/b10018775/crm/form/loader_411.js');</script>
                     </div>
                 </div>
             </div>
@@ -745,6 +759,50 @@
 
             // Глобальная переменная для доступа к API
             window.phoneIti = iti;
+        });
+    </script>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-container">
+            <div class="cookie-content">
+                <p class="cookie-text">
+                    Мы используем cookie для улучшения работы сайта и анализа трафика. Продолжая использовать сайт, вы соглашаетесь с нашей политикой использования cookie.
+                </p>
+                <button id="accept-cookies" class="cookie-accept-btn">Принять</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cookie Banner Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const cookieBanner = document.getElementById('cookie-banner');
+            const acceptBtn = document.getElementById('accept-cookies');
+
+            // Check if cookies are already accepted
+            if (localStorage.getItem('cookiesAccepted') === 'true') {
+                return;
+            }
+
+            // Show banner with animation after a short delay
+            setTimeout(function() {
+                cookieBanner.style.display = 'block';
+                // Force reflow for animation
+                cookieBanner.offsetHeight;
+                cookieBanner.classList.add('show');
+            }, 1000);
+
+            // Handle accept button click
+            acceptBtn.addEventListener('click', function() {
+                localStorage.setItem('cookiesAccepted', 'true');
+                cookieBanner.classList.remove('show');
+
+                // Remove from DOM after animation completes
+                setTimeout(function() {
+                    cookieBanner.style.display = 'none';
+                }, 400);
+            });
         });
     </script>
 </body>

@@ -200,20 +200,7 @@ class MultiStepModal {
                                 <p class="step-subtitle">Оставьте контакты, чтобы наш специалист мог связаться с вами</p>
                                 
                                 <div class="form-options">
-                                    <div class="consultation-form-fields">
-                                        <input type="text" class="form-input" placeholder="Ваше имя" name="clientName" required>
-                                        <input type="tel" id="modal-phone" class="form-input" name="clientPhone" required>
-                                    </div>
-                                    
-                                    <div class="form-checkbox-wrapper">
-                                        <div class="form-checkbox">
-                                            <input type="checkbox" id="modal-privacy-agreement" name="privacyAgreement" required>
-                                            <div class="form-checkbox-custom"></div>
-                                        </div>
-                                        <label for="modal-privacy-agreement" class="form-checkbox-label">
-                                            Я согласен(на) с <a href="#" target="_blank">политикой конфиденциальности</a>
-                                        </label>
-                                    </div>
+                                     <script data-b24-form="inline/411/vgdf4l" data-skip-moving="true">(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://cdn-ru.bitrix24.ru/b10018775/crm/form/loader_411.js');</script>
                                 </div>
                             </div>
                             
