@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="./css/footer.css">
     <link rel="stylesheet" href="./css/modal.css">
     <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/bitrix-form.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.15.0/build/css/intlTelInput.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -52,6 +53,8 @@
             </div>
         </div>
     </header>
+
+    
 
     <!-- Mobile Menu -->
     <div class="mobile-menu">
@@ -96,6 +99,8 @@
     </div>
 
     <main>
+    
+
         <!-- Hero Section -->
         <section class="hero">
             <div class="container">
@@ -118,6 +123,32 @@
                 </div>
             </div>
         </section>
+
+        <script data-b24-form="inline/411/vgdf4l" data-skip-moving="true">(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://cdn-ru.bitrix24.ru/b10018775/crm/form/loader_411.js');</script>
+        
+        <script>
+        // Добавляем placeholder'ы после загрузки формы Битрикс24
+        document.addEventListener('DOMContentLoaded', function() {
+            function addPlaceholders() {
+                const nameInput = document.querySelector('.b24-form-control[name="name"]');
+                const phoneInput = document.querySelector('.b24-form-control[name="phone"]');
+                
+                if (nameInput && !nameInput.placeholder) {
+                    nameInput.placeholder = 'Имя';
+                }
+                if (phoneInput && !phoneInput.placeholder) {
+                    phoneInput.placeholder = 'Телефон';
+                }
+            }
+            
+            // Пробуем сразу
+            addPlaceholders();
+            
+            // И через небольшую задержку на случай если форма еще не загрузилась
+            setTimeout(addPlaceholders, 1000);
+            setTimeout(addPlaceholders, 2000);
+        });
+        </script>
 
         <!-- Преимущества рефинансирования секция -->
         <section class="refinancing-benefits">
