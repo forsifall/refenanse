@@ -14,22 +14,27 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    background: rgba(74, 144, 226, 0.1);
+    border-radius: 50px;
+    padding: 8px 16px;
     margin-bottom: 24px;
 }
 
 .steps-badge-dot {
     width: 8px;
     height: 8px;
-    background-color: #2563eb;
+    background: #4A90E2;
     border-radius: 50%;
 }
 
 .steps-badge-text {
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    color: #1a1a1a;
-    letter-spacing: 0.5px;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4A90E2;
 }
 
 /* Главный заголовок */
